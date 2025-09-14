@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Pool;
 
@@ -5,11 +6,7 @@ namespace Spawners
 {
     public abstract class Spawner<T> : MonoBehaviour where T : MonoBehaviour
     {
-        [SerializeField] protected T _prefab;
-        [SerializeField] protected ColorChanger _colorChanger;
-        [SerializeField] protected ObjectSpawnCountText _spawnCountText;
-        [SerializeField] protected ObjectCreatedCountText _createdCountText;
-        [SerializeField] protected ObjectActiveCountText _activeCountText;
+        [SerializeField] protected T Prefab;
         [SerializeField] private int _poolCapacity;
         [SerializeField] private int _poolMaxSize;
 
@@ -17,7 +14,11 @@ namespace Spawners
         private int _spawnedObjectCount = 0;
         private int _activeObjectCount = 0;
 
-        protected int _createdObjectCount = 0;
+        protected int CreatedObjectCount = 0;
+
+        public event Action<int> OnSpawnCountChanged;
+        public event Action<int> OnCreateCountChanged;
+        public event Action<int> OnActiveCountChanged;
 
         private void Awake()
         {
@@ -33,14 +34,7 @@ namespace Spawners
                 );
         }
 
-        private void Start()
-        {
-            _spawnCountText.ChangeText(_spawnedObjectCount);
-            _createdCountText.ChangeText(_createdObjectCount);
-            _activeCountText.ChangeText(_activeObjectCount);
-        }
-
-        public virtual T CreateFunc() { return null; }
+        public abstract T CreateFunc();
 
         public virtual void DestroyObject(T @object)
         {
@@ -50,19 +44,24 @@ namespace Spawners
         public virtual void ReleaseObjectToPool(T @object)
         {
             _objectPool.Release(@object);
-            _activeCountText.ChangeText(_activeObjectCount--);
+            OnActiveCountChanged?.Invoke(_activeObjectCount--);
         }
 
         public virtual void ChangeParameters(T @object)
         {
             @object.gameObject.SetActive(true);
-            _activeCountText.ChangeText(_activeObjectCount++);
+            OnActiveCountChanged?.Invoke(_activeObjectCount++);
         }
 
         public void SpawnObject()
         {
             _objectPool.Get();
-            _spawnCountText.ChangeText(_spawnedObjectCount++);
+            OnSpawnCountChanged?.Invoke(_spawnedObjectCount++);
+        }
+
+        protected void InvokeChangeCreateSpawnValue(int value)
+        {
+            OnCreateCountChanged?.Invoke(value);
         }
     }
 }

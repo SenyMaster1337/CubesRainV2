@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class CubesSpawner : Spawners.Spawner<Cube>
 {
+    [SerializeField] private ColorChanger _colorChanger;
     [SerializeField] private float _delay;
 
     private int _minRandomPositionX = -10;
@@ -11,11 +12,10 @@ public class CubesSpawner : Spawners.Spawner<Cube>
     private int _minRandomPositionZ = -10;
     private int _maxRandomPositionZ = 10;
     private int _positionY = 10;
-    private Vector3 _cubePosition;
     private Coroutine _lifetimeCoroutine;
     private bool _isSpawnerEnabled = true;
 
-    public event Action<Vector3> CubeReturntedToPool;
+    public event Action<Vector3> CubeReturnedToPool;
 
     private void Start()
     {
@@ -24,8 +24,8 @@ public class CubesSpawner : Spawners.Spawner<Cube>
 
     public override Cube CreateFunc()
     {
-        Cube cube = Instantiate(_prefab);
-        _createdCountText.ChangeText(_createdObjectCount++);
+        Cube cube = Instantiate(Prefab);
+        InvokeChangeCreateSpawnValue(CreatedObjectCount++);
 
         cube.Init(_colorChanger);
         cube.ParametersReseted += ReleaseObjectToPool;
@@ -41,9 +41,8 @@ public class CubesSpawner : Spawners.Spawner<Cube>
 
     public override void ReleaseObjectToPool(Cube cube)
     {
-        _cubePosition = cube.transform.position;
         base.ReleaseObjectToPool(cube);
-        CubeReturntedToPool?.Invoke(_cubePosition);
+        CubeReturnedToPool?.Invoke(cube.transform.position);
     }
 
     public override void ChangeParameters(Cube cube)
