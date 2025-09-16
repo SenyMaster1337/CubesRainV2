@@ -1,25 +1,14 @@
-using System;
 using System.Collections;
 using UnityEngine;
 
-public class Cube : MonoBehaviour
+public class Cube : GamePrefabs.GamePrefab<Cube>
 {
     [SerializeField] private int _minLifetime = 2;
     [SerializeField] private int _maxLifetime = 6;
 
     private ColorChanger _colorChanger;
-    private Renderer _renderer;
-    private Rigidbody _rigidbody;
     private Coroutine _lifetimeCoroutine;
     private bool _haveTouched = false;
-
-    public event Action<Cube> ParametersReseted;
-
-    private void Awake()
-    {
-        _renderer = GetComponent<Renderer>();
-        _rigidbody = GetComponent<Rigidbody>();
-    }
 
     public void Init(ColorChanger colorChanger)
     {
@@ -33,7 +22,7 @@ public class Cube : MonoBehaviour
             if (collision.collider.TryGetComponent(out Platform platform))
             {
                 _haveTouched = true;
-                _colorChanger.SetWhiteMaterial(_renderer);
+                _colorChanger.SetColor(Renderer);
                 StartLifetimeCount();
             }
         }
@@ -54,15 +43,13 @@ public class Cube : MonoBehaviour
         yield return new WaitForSeconds(delay);
 
         ResetParameters();
-        ParametersReseted?.Invoke(this);
+        InvokeResetParameters(this);
     }
 
-    private void ResetParameters()
+    public override void ResetParameters()
     {
-        _colorChanger.SetDefaultMaterial(_renderer);
-        this.transform.rotation = Quaternion.identity;
-        _rigidbody.velocity = Vector3.zero;
-        _rigidbody.angularVelocity = Vector3.zero;
+        _colorChanger.SetDefaultColor(Renderer);
+        base.ResetParameters();
         _haveTouched = false;
     }
 }

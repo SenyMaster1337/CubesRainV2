@@ -5,6 +5,7 @@ public class SphereSpawner : Spawners.Spawner<Sphere>
     [SerializeField] private CubesSpawner _cubesSpawner;
     [SerializeField] private ColorChanger _colorChanger;
     [SerializeField] private Exploder _exploder;
+    [SerializeField] private TransparencyChanger _transparencyChanger;
 
     private Vector3 _spawnPosition;
 
@@ -23,7 +24,7 @@ public class SphereSpawner : Spawners.Spawner<Sphere>
         Sphere sphere = Instantiate(Prefab);
         InvokeChangeCreateSpawnValue(CreatedObjectCount++);
 
-        sphere.Init(_colorChanger, _exploder);
+        sphere.Init(_colorChanger, _exploder, _transparencyChanger);
         sphere.ParametersReseted += ReleaseObjectToPool;
 
         return sphere;

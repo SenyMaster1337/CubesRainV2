@@ -1,30 +1,21 @@
-using System;
 using System.Collections;
 using UnityEngine;
 
-public class Sphere : MonoBehaviour
+public class Sphere : GamePrefabs.GamePrefab<Sphere>
 {
     [SerializeField] private int _minLifetime = 2;
     [SerializeField] private int _maxLifetime = 5;
 
     private ColorChanger _colorChanger;
+    private TransparencyChanger _transparencyChanger;
     private Exploder _exploder;
-    private Renderer _renderer;
-    private Rigidbody _rigidbody;
     private Coroutine _coroutine;
 
-    public event Action<Sphere> ParametersReseted;
-
-    private void Awake()
-    {
-        _renderer = GetComponent<Renderer>();
-        _rigidbody = GetComponent<Rigidbody>();
-    }
-
-    public void Init(ColorChanger colorChanger, Exploder exploder)
+    public void Init(ColorChanger colorChanger, Exploder exploder, TransparencyChanger transparencyChanger)
     {
         _colorChanger = colorChanger;
         _exploder = exploder;
+        _transparencyChanger = transparencyChanger;
     }
 
     public void StartLifetimeCount()
@@ -37,44 +28,22 @@ public class Sphere : MonoBehaviour
 
     private IEnumerator CountLifetime()
     {
-        _colorChanger.SetBlackMaterial(_renderer);
-        StartMakeTransparent();
-
         float delay = UnityEngine.Random.Range(_minLifetime, _maxLifetime);
+
+        _colorChanger.SetColor(Renderer);
+        _transparencyChanger.RegisterRenderer(Renderer);
 
         yield return new WaitForSeconds(delay);
 
         _exploder.Explode(this.transform.position);
         ResetParameters();
-        ParametersReseted?.Invoke(this);
+        InvokeResetParameters(this);
     }
 
-    private void ResetParameters()
+    public override void ResetParameters()
     {
-        _colorChanger.SetDefaultMaterial(_renderer);
-        this.transform.rotation = Quaternion.identity;
-        _rigidbody.velocity = Vector3.zero;
-        _rigidbody.angularVelocity = Vector3.zero;
-    }
-
-    public void StartMakeTransparent()
-    {
-        if (_coroutine != null)
-            StopCoroutine(_coroutine);
-
-        _coroutine = StartCoroutine(MakeTransparent());
-    }
-
-    private IEnumerator MakeTransparent()
-    {
-        var wait = new WaitForSeconds(0.1f);
-
-        Color endColor = new Color(_renderer.material.color.r, _renderer.material.color.g, _renderer.material.color.b, 0);
-
-        while (_renderer.material.color.a >= 0)
-        {
-            _renderer.material.color = Color.Lerp(_renderer.material.color, endColor, 0.05f);
-            yield return wait;
-        }
+        _transparencyChanger.SetOriginalAplha(Renderer.material.color);
+        _colorChanger.SetDefaultColor(Renderer);
+        base.ResetParameters();
     }
 }

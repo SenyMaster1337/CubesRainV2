@@ -1094,7 +1094,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 43.6, y: -34.09999}
+  m_AnchoredPosition: {x: 43.6, y: -24.3}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &810321709
@@ -1585,6 +1585,7 @@ MonoBehaviour:
   _cubesSpawner: {fileID: 1836498930}
   _colorChanger: {fileID: 1944442892}
   _exploder: {fileID: 2031807863}
+  _transparencyChanger: {fileID: 1905615879}
 --- !u!1 &1052284180
 GameObject:
   m_ObjectHideFlags: 0
@@ -2721,6 +2722,52 @@ MonoBehaviour:
   _poolMaxSize: 50
   _colorChanger: {fileID: 1944442892}
   _delay: 0.1
+--- !u!1 &1905615877
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1905615878}
+  - component: {fileID: 1905615879}
+  m_Layer: 0
+  m_Name: TranperChanger
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1905615878
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1905615877}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.46150726, y: 0.5996032, z: -2.512124}
+  m_LocalScale: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2125962399}
+  m_RootOrder: -1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1905615879
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1905615877}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08eea3427f65dbd48a8672a297f5eaf3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _changeAlphaValue: 0.1
+  _delayChangeValue: 0.1
 --- !u!1 &1944442890
 GameObject:
   m_ObjectHideFlags: 0
@@ -2956,7 +3003,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 43.59999, y: -23.699991}
+  m_AnchoredPosition: {x: 43.59999, y: -35.7}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2042457871
@@ -3325,10 +3372,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8803093194549a9499e0a5cd22fbda51, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _spawner: {fileID: 1014204938}
   SpawnCountText: {fileID: 134509380}
   CreatedCountText: {fileID: 810321709}
   ActiveCountText: {fileID: 2042457871}
-  _sphereSpawner: {fileID: 1014204938}
 --- !u!1 &2108543689
 GameObject:
   m_ObjectHideFlags: 0
@@ -3373,10 +3420,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab1bb76a7393a2d49a6c502492e0ecf5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _spawner: {fileID: 1836498930}
   SpawnCountText: {fileID: 1814520307}
   CreatedCountText: {fileID: 310407297}
   ActiveCountText: {fileID: 894040309}
-  _cubesSpawner: {fileID: 1836498930}
 --- !u!4 &2125962399 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8929212868072305291, guid: ac58dfee1e1311f4981a26520ee947d3, type: 3}
@@ -3459,5 +3506,8 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8929212868072305291, guid: ac58dfee1e1311f4981a26520ee947d3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2101387341}
+    - targetCorrespondingSourceObject: {fileID: 8929212868072305291, guid: ac58dfee1e1311f4981a26520ee947d3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1905615878}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ac58dfee1e1311f4981a26520ee947d3, type: 3}

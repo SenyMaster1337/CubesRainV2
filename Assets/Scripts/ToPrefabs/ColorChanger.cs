@@ -2,26 +2,27 @@ using UnityEngine;
 
 public class ColorChanger : MonoBehaviour
 {
-    Color _defaultAlphaColor;
-
-    public Renderer SetWhiteMaterial(Renderer renderer)
+    public void SetColor(Renderer renderer)
     {
-        renderer.material.color = UnityEngine.Random.ColorHSV();
-
-        return renderer;
+        if (renderer.TryGetComponent(out Cube cube))
+        {
+            if (renderer.material.color == Color.white)
+            {
+                renderer.material.color = UnityEngine.Random.ColorHSV();
+            }
+            else
+            {
+                renderer.material.color = Color.white;
+            }
+        }
+        else
+        {
+            renderer.material.color = Color.black;
+        }
     }
 
-    public Renderer SetBlackMaterial(Renderer renderer)
-    {
-        renderer.material.color = Color.black;
-
-        return renderer;
-    }
-
-    public Renderer SetDefaultMaterial(Renderer renderer)
+    public void SetDefaultColor(Renderer renderer)
     {
         renderer.material.color = Color.white;
-
-        return renderer;
     }
 }
